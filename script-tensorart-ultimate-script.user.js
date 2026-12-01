@@ -123,7 +123,7 @@ background-color:var(--body-background-color, #181818) !important;
  background-color: #000000 !important;
  }
 
-/* Credit counter in hamburger menu - 2.10.3 */
+/* Credit counter in hamburger menu - 2.11.0 */
 .rd-8.bg-brand-container.p-12.cursor-pointer.flex.flex-col.gap-12 {
  position: fixed !important;  
  bottom: -5px !important; 
