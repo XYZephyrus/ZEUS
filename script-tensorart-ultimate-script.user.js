@@ -1,15 +1,18 @@
 // ==UserScript==
 // @name         TensorArt Ultimate Script
 // @namespace    https://github.com/XYZephyrus/ZEUS
-// @version      v2.10.2 Ultimate
+// @version      v2.12.0 Ultimate
 // @description  Superb reachability + AMOLED dark mode
 // @author       Zephyrus
 // @run-at       document-start
 // @match        *://tensor.art/*
+// @match        *://tensorhub.art/*
 // @downloadURL  https://github.com/XYZephyrus/ZEUS/raw/refs/heads/main/script-tensorart-ultimate-script.user.js
 // @updateURL    https://github.com/XYZephyrus/ZEUS/raw/refs/heads/main/script-tensorart-ultimate-script.user.js
 // @grant        GM_addStyle
 // ==/UserScript==
+
+/*2.12.0 - add support for TH*/
 
 (function() {
     'use strict';
@@ -76,8 +79,8 @@
  z-index: 20 !important;
  }
 
-/* Create's Popout bottoming - refactor selector - 2.09 style (radius+position+glass) */
-.border-0.border-b {
+/* Create's Popout bottoming - refactor selector - 2.09 style (radius+position+glass) - 2.10.3 refactor selector again */
+.border-0.border-b.border-solid.border-stroke-secondary[class~="last:border-none"].w-186.py-4 {
  background-color: rgba(0,0,0,0.15) !important;
  backdrop-filter: blur(10px);
  position: fixed !important;
@@ -120,6 +123,15 @@ background-color:var(--body-background-color, #181818) !important;
  background-color: #000000 !important;
  }
 
+/* Credit counter in hamburger menu - 2.10.3 */
+.rd-8.bg-brand-container.p-12.cursor-pointer.flex.flex-col.gap-12 {
+ position: fixed !important;  
+ bottom: -5px !important; 
+ height: 20px !important; 
+ width: 100vw !important; 
+ /*z-index: 999999999 !important;*/
+ }
+
 /* Close button bottoming */
 .b {
  position: fixed !important;
@@ -156,14 +168,15 @@ background-color:var(--body-background-color, #181818) !important;
  display: none !important;
  }
 
-/* Remove dead space scroll bar leftover */
-.mt--20 {
- padding-right: 5px !important;
+/* Remove dead space scroll bar leftover - 2.10.4 refactor */
+.mt--20, .mt--12 {
+ padding: 5px !important;
  }
 
-/* Remove small dead space bottom library */
+/* Remove small dead space bottom library - 2.10.4 style */
 .pr-12 {
  margin-bottom: -50px !important;
+ padding-right: 0 !important; 
  }
 
 /* Remove dead space top library */
