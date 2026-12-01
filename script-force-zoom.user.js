@@ -1,16 +1,17 @@
 // ==UserScript==
 // @name          Force Zoom
-// @namespace     http://freefly.org
+// @namespace     https://github.com/XYZephyrus/ZEUS
 // @description	  You can control the zoom ratio of a web page by gesture pinch.
 // @match         *
 // @author        wozixing123
-// @contributor Zephyrus
-// @version       0.3
-// @downloadURL https://update.greasyfork.org/scripts/389172/Force%20Zoom.user.js
-// @updateURL https://update.greasyfork.org/scripts/389172/Force%20Zoom.meta.js
+// @contributor   Zephyrus
+// @version       1.0
+// @downloadURL https://github.com/XYZephyrus/ZEUS/raw/refs/heads/main/script-force-zoom.user.js
+// @updateURL https://github.com/XYZephyrus/ZEUS/raw/refs/heads/main/script-force-zoom.user.js
 // ==/UserScript==
 var deviceWidth = document.documentElement.clientWidth;
 var fromRotateScreen = false;
+
 function removeViewPort(forceZoom) {
     var oMetaTag;
     var oMetaTags = document.getElementsByTagName("meta");
@@ -88,6 +89,7 @@ function removeViewPort(forceZoom) {
         }
     }
 }
+
 function getNewViewPortContentStr(oldViewportContentStr, toRemoveScaleAttr) {
     var oldViewportContentArray = oldViewportContentStr.split(",");
     var newViewportContentStr = "";
@@ -100,7 +102,7 @@ function getNewViewPortContentStr(oldViewportContentStr, toRemoveScaleAttr) {
                 if (widthValue.toLowerCase() == "device-width") {
                     perStr = "width=device-width"
                 } else if (!isNaN(widthValue)) {
-                    var finalWidth = parseInt(widthValue) + 1;
+                    var finalWidth = parseInt(widthValue);
                     perStr = "width=" + finalWidth
                 }
             }
@@ -111,15 +113,17 @@ function getNewViewPortContentStr(oldViewportContentStr, toRemoveScaleAttr) {
     }
     return newViewportContentStr
 }
+
 function getTransferNewContentStr(contentStr) {
     var transferedContentStr = contentStr;
     if (contentStr.indexOf("width=device-width") >= 0) {
-        var finalWidth = deviceWidth + 1;
+        var finalWidth = deviceWidth;
         var replacedStr = "width=" + finalWidth;
         transferedContentStr = contentStr.replace("width=device-width", replacedStr)
     }
     return transferedContentStr
 }
+
 function removeViewPortAndForceZoom() {
     var orgScreenOrientation = window.apusOrgScreenOrientation;
     var needRefreshAgain = window.apusNeedRefreshAgain;
@@ -150,9 +154,24 @@ removeViewPort(true);
 // Recover Force Zoom when the page becomes active again
 function recoverForceZoom() {
     setTimeout(function() {
+        var viewport = document.querySelector('meta[name="viewport"]');
+
+        if (viewport) {
+            viewport.content = viewport.content.replace(
+                /initial-scale\s*=\s*[^,]+/i,
+                "initial-scale=1"
+            );
+        }
+
         removeViewPort(true);
     }, 200);
 }
+
+document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+        recoverForceZoom();
+    }
+});
 
 // Tab becomes visible again
 document.addEventListener("visibilitychange", function() {
@@ -160,6 +179,9 @@ document.addEventListener("visibilitychange", function() {
         recoverForceZoom();
     }
 });
+
+// Touched
+window.addEventListener("touch", recoverForceZoom);
 
 // Tab scrolled
 window.addEventListener("scroll", recoverForceZoom);
