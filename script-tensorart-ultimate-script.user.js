@@ -151,8 +151,8 @@ background-color:var(--body-background-color, #181818) !important;
  bottom: auto !important;
  }
 
-/* nano banana btn + caption lib popup drawer + prompt warning delete*/
-.object-contain, .pt-8, .bottom-2 {
+/* nano banana btn + caption lib popup drawer + prompt warning delete - 2.10.2 fix model label not showing in search */
+.object-contain, .pt-8.px-12.pb-12.bg-bg-on-primary.rd-6.flex.flex-col.gap-8, .bottom-2 {
  display: none !important;
  }
 
