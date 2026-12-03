@@ -55,6 +55,9 @@ Forces clicked links to open in a new tab instead of redirecting the current one
 ##### [Force SF](https://github.com/XYZephyrus/ZEUS/raw/refs/heads/main/script-force-sf-pro-nuke-(via-github).user.js)
 Injects SF to any sites. (Might break icons)
 
+##### [Force Zoom](https://github.com/XYZephyrus/ZEUS/raw/refs/heads/main/script-force-zoom.user.js) / [Original Source](https://greasyfork.org/en/scripts/389172-force-zoom)
+Enable proper force zooming in Via. Slightly modified from the original source.
+
 ##### [Gelbooru to Danbooru Color Scheme](https://github.com/XYZephyrus/ZEUS/raw/refs/heads/main/script-gelbooru-to-danbooru-color.user.js)
 Applies Danbooru's color scheme to Gelbooru for a more familiar appearance.
 
