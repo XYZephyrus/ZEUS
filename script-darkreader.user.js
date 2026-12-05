@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name            DarkReader
 // @namespace       https://github.com/XYZephyrus/ZEUS
-// @version         v1.02
+// @version         v1.0.3
 // @description     Bringing Dark Reader to mobile
 // @author          Zephyrus
-// @run-at          document-idle
+// @run-at          document-start
 // @match           *
-// @require            https://cdn.jsdelivr.net/npm/darkreader@4.9.58/darkreader.js
+// @require          https://cdn.jsdelivr.net/npm/darkreader@4.9.58/darkreader.js
 // @downloadURL     https://github.com/XYZephyrus/ZEUS/raw/refs/heads/main/script-darkreader.user.js
 // @updateURL       https://github.com/XYZephyrus/ZEUS/raw/refs/heads/main/script-darkreader.user.js
 // ==/UserScript==
@@ -17,7 +17,7 @@
         darkSchemeBackgroundColor: '#000000',
         darkSchemeTextColor: '#ffffff',
         brightness: 100,
-        contrast: 110,
+        contrast: 100,
         sepia: -15,
     });
 })();
